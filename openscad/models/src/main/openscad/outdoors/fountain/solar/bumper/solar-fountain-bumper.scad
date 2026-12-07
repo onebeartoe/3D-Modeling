@@ -3,7 +3,20 @@ use <../../../../shapes/geometry/arc/extruded/extruded-arc.scad>
 
 module solarFountainBumper()
 {
-    
+    difference()
+    {
+        solarFountainBumperWhole();
+        
+        bottomCutoff();
+    }
+}
+
+module bottomCutoff()
+{
+    height = 5;
+
+    translate([-100, -100, -height])
+    cube([200, 200, height]);
 }
 
 module solarFountainBumperWhole()
@@ -23,12 +36,12 @@ module strawConnectors()
     xTranslate = 10;
     yTranslate = 10;
 
-    translate([10, -10, 0])
+    translate([xTranslate, -yTranslate, 0])
     rotate([0, 90, -45])
     oneStrawConnector();
 
     color("red")
-    translate([10, 10, 0])
+    translate([xTranslate, yTranslate, 0])
     rotate([0, 90, 45])
     oneStrawConnector();
 }
