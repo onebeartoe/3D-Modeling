@@ -1,11 +1,11 @@
  
 use <../../../../shapes/geometry/arc/extruded/extruded-arc.scad>
 
-module solarFountainBumper()
+module solarFountainBumper(radius = 100)
 {
-    difference()
+//    difference()
     {
-        solarFountainBumperWhole();
+        solarFountainBumperWhole(radius = radius);
         
         bottomCutoff();
     }
@@ -19,34 +19,40 @@ module bottomCutoff()
     cube([200, 200, height]);
 }
 
-module solarFountainBumperWhole()
-{    
-    roundedRectangularArc(angle = 90,
-                        height = 1,
-                        radius = 20, 
-                        radiusExtension = 2,
-                        minkowskiFn = 10,
-                        minkowskiRadius = 1);
-    
-    strawConnectors();
+module solarFountainBumperWhole(radius)
+{
+    union()
+    {
+        rotate([0, 0, 45])
+        roundedRectangularArc(angle = 90,
+                            height = 1,
+                            radius = radius, 
+                            radiusExtension = 2,
+                            minkowskiFn = 10,
+                            minkowskiRadius = 1);
+        
+        strawConnectors(offset = radius);
+    }
 }
 
-module strawConnectors()
+module strawConnectors(offset)
 {
-    xTranslate = 10;
-    yTranslate = 10;
+    xTranslate = offset / 2.0 ;
+    yTranslate = offset / 2.0;
 
-    translate([xTranslate, -yTranslate, 0])
-    rotate([0, 90, -45])
-    oneStrawConnector();
+    length = 10;
+
+    translate([offset, 0, 0])
+    rotate([0, 90, 0])
+    oneStrawConnector(length = length);
 
     color("red")
-    translate([xTranslate, yTranslate, 0])
-    rotate([0, 90, 45])
-    oneStrawConnector();
+    translate([0, offset, 0])
+    rotate([0, 90, 90])
+    oneStrawConnector(length = length);
 }
 
-module oneStrawConnector()
+module oneStrawConnector(length)
 {    
-    cylinder(h = 7, r = 2, $fn = 10);                
+    cylinder(h = length, r = 2, $fn = 10);                
 }
