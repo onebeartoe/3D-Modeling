@@ -3,20 +3,24 @@ use <../../../../shapes/geometry/arc/extruded/extruded-arc.scad>
 
 module solarFountainBumper(radius = 100)
 {
-//    difference()
+    difference()
     {
         solarFountainBumperWhole(radius = radius);
         
-        bottomCutoff();
+        bottomCutoff(radius = radius);
     }
 }
 
-module bottomCutoff()
+module bottomCutoff(radius)
 {
     height = 5;
 
-    translate([-100, -100, -height])
-    cube([200, 200, height]);
+    side = radius * 2 + 30;
+
+    xyTranslate = -side / 2.0;
+
+    translate([xyTranslate, xyTranslate, -height])
+    cube([side, side, height]);
 }
 
 module solarFountainBumperWhole(radius)
@@ -31,23 +35,23 @@ module solarFountainBumperWhole(radius)
                             minkowskiFn = 10,
                             minkowskiRadius = 1);
         
-        strawConnectors(offset = radius);
+        strawConnectors(radius = radius);
     }
 }
 
-module strawConnectors(offset)
+module strawConnectors(radius)
 {
-    xTranslate = offset / 2.0 ;
-    yTranslate = offset / 2.0;
-
     length = 10;
 
-    translate([offset, 0, 0])
+    xTranslate = radius - length;
+    yTranslate = radius - length;
+
+    translate([xTranslate, 0, 0])
     rotate([0, 90, 0])
     oneStrawConnector(length = length);
 
     color("red")
-    translate([0, offset, 0])
+    translate([0, yTranslate, 0])
     rotate([0, 90, 90])
     oneStrawConnector(length = length);
 }
